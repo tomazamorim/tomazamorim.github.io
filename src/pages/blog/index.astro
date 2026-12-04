@@ -1,5 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { loadPosts } from '../../lib/feed';
+import { feed } from '../../lib/data';
+const { posts, example } = await loadPosts(0);
 // Textos de Tomaz publicados em outros blogs: cartão com resumo e link (o texto não é reproduzido aqui).
 const elsewhere = [
   {
@@ -30,31 +33,48 @@ const elsewhere = [
       <p class="sc blog-kicker">Research blog</p>
       <h1 class="title">Extractive Aesthetics</h1>
       <p class="lead blog-subtitle">Material and Symbolic Infrastructures in Latin American Literature</p>
-      <p class="blog-platform">This research blog is being developed for <a href="https://hypotheses.org/">Hypotheses</a>, an academic blogging platform for the humanities and social sciences. This page will introduce the project and, as the blog takes shape, point readers to its publications.</p>
+      <p class="blog-platform"><a href={feed.blog_url}>{feed.blog_name}</a> is published on <a href="https://hypotheses.org/">Hypotheses</a>, the OpenEdition platform for academic blogs in the humanities and social sciences. Its posts are listed below; the full texts, with their images, are on the blog.</p>
     </div>
     <div class="pr"></div>
   </section>
 
+  {posts.length > 0 && !example && <section class="row blog-section blog-posts" aria-labelledby="posts-title" id="posts">
+    <div class="pl"></div>
+    <div class="bed">
+      <h2 class="cv-h" id="posts-title">Posts</h2>
+      <ul class="elsewhere-list">
+        {posts.map((p) => (
+          <li class="elsewhere-item">
+            <figure class="elsewhere-fig">
+              {p.image
+                ? <a class="elsewhere-thumb has-img" href={p.url} tabindex="-1"><img src={p.image} alt={p.imageAlt ?? ''} width="336" height="252" loading="lazy" /></a>
+                : <a class="elsewhere-thumb" href={p.url} tabindex="-1" aria-hidden="true"><span class="et-kind">Post</span><span class="et-venue">{feed.blog_name}</span></a>}
+              {p.credit && <figcaption>{p.credit}</figcaption>}
+            </figure>
+            <div class="elsewhere-copy">
+              <span class="elsewhere-meta">{p.date}{p.categories?.length ? ` · ${p.categories.join(', ')}` : ''}</span>
+              <h3 class="elsewhere-title"><a href={p.url}>{p.title}</a></h3>
+              {p.excerpt && <p>{p.excerpt}</p>}
+              <p class="elsewhere-link"><a href={p.url}>Read on Hypotheses →</a></p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="pr"></div>
+  </section>}
+
   <section class="row blog-section">
     <div class="pl"></div>
     <div class="bed">
-      <h2 class="cv-h">The project</h2>
+      <h2 class="cv-h">About the blog</h2>
       <p><em>Extractive Aesthetics</em> explores the subterranean relations between literature, infrastructure, and extraction in Latin America. How have the transformation of land into a resource, the circulation of commodities and people, and the infrastructures that sustain them shaped not only territories and economies, but also the ways we perceive and imagine the world?</p>
       <p>Rather than treating literature simply as a record of these processes, the project reads it as a space where they take form and become contested. In dialogue with earlier and contemporary writing, Brazilian modernism offers a vantage point from which to examine the extractive view: promises of progress and their material costs, the coexistence of different temporalities, and the aesthetic forms through which histories of extraction enter the text. From the Global South and its peripheral position in relation to modernity, literature can reproduce extractive relations, but it can also expose their hidden connections and unsettle the worlds they produce.</p>
+      <p class="blog-more"><a href={feed.about_url}>More about the blog →</a></p>
     </div>
     <div class="pr"></div>
   </section>
 
-  <section class="row blog-section">
-    <div class="pl"></div>
-    <div class="bed">
-      <h2 class="cv-h">A research diary, and more</h2>
-      <p>The blog will bring together a research diary, essays, reading notes, theoretical reflections, archival discoveries, historical documents, photographs, maps, and other visual materials. It will also feature conversations with researchers, writers, artists, activists, Indigenous and Quilombola thinkers, and people involved in struggles for land, territorial rights, and environmental protection.</p>
-      <p>These conversations are not meant simply to illustrate an argument. They can question its assumptions and bring different forms of knowledge into the research. A central concern is the tension between seeing land as a reserve of resources and understanding territory as a field of historical, social, and more-than-human relations. Alongside the material infrastructures of extraction, the blog will attend to the symbolic operations that make them seem natural, inevitable, or desirable—and to the ways communities resist these relations and imagine other ways of inhabiting the territory.</p>
-      <p>The project speaks to readers of Latin American literature, literary and cultural theory, modernism, infrastructure studies, and political ecology, as well as to writers, artists, activists, and others concerned with environmental and territorial struggles in the region and their planetary connections.</p>
-    </div>
-    <div class="pr"></div>
-  </section>
 
   {elsewhere.length > 0 && <section class="row blog-section blog-elsewhere" aria-labelledby="elsewhere-title">
     <div class="pl"></div>
@@ -81,15 +101,6 @@ const elsewhere = [
     <div class="pr"></div>
   </section>}
 
-  <section class="row blog-status" aria-labelledby="blog-status-title">
-    <div class="pl"></div>
-    <div class="bed">
-      <p class="sc">Coming soon</p>
-      <h2 id="blog-status-title" class="blog-status-title">Under<br class="status-break"> construction</h2>
-      <p class="blog-status-note">The blog is still being set up. Posts and interviews will appear here as the project develops.</p>
-    </div>
-    <div class="pr"></div>
-  </section>
 </Base>
 
 <style>
@@ -156,6 +167,8 @@ const elsewhere = [
     line-height: var(--lh-body-s);
   }
   .elsewhere-list { list-style: none; margin: 0; padding: 0; }
+  .elsewhere-item + .elsewhere-item { margin-top: var(--s-4); }
+  .blog-section p.blog-more { font-family: var(--f-note); font-size: var(--t-label); }
   .elsewhere-item {
     display: grid;
     grid-template-columns: 168px minmax(0, 1fr);

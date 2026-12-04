@@ -1,5 +1,7 @@
 {
-  "feed_url": "",
-  "blog_name": null,
+  "feed_url": "https://extractive.hypotheses.org/feed",
+  "blog_name": "Extractive Aesthetics",
+  "blog_url": "https://extractive.hypotheses.org/",
+  "about_url": "https://extractive.hypotheses.org/about",
   "limit": 3
 }
