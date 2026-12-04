@@ -428,8 +428,8 @@
     "kind": "Book chapter",
     "year": 2026,
     "title_lang": "pt",
-    "ref": "Amorim, Tomaz. 2026. “O riso de Odradek.” In *Kafka – Espelho do ser humano*, edited by Ricardo Iannace and Ricardo Musse. Cotia: Ateliê Editorial.",
-    "isbn": null,
+    "ref": "Amorim, Tomaz. 2026. “O riso de Odradek.” In *Kafka: Espelho do Ser Humano*, edited by Ricardo Iannace and Ricardo Musse. Cotia: Ateliê Editorial.",
+    "isbn": "978-65-5580-192-7",
     "doi": null,
     "doi_linked": true,
     "book_doi": null,
@@ -443,7 +443,7 @@
       "file": null,
       "label": "PDF"
     },
-    "bibtex": "@incollection{amorim2026riso,\n  author = {Amorim, Tomaz},\n  title = {O riso de Odradek},\n  booktitle = {Kafka -- Espelho do ser humano},\n  editor = {Iannace, Ricardo and Musse, Ricardo},\n  publisher = {Ateliê Editorial},\n  address = {Cotia},\n  year = {2026}\n}",
+    "bibtex": "@incollection{amorim2026riso,\n  author = {Amorim, Tomaz},\n  title = {O riso de Odradek},\n  booktitle = {Kafka: Espelho do Ser Humano},\n  editor = {Iannace, Ricardo and Musse, Ricardo},\n  publisher = {Ateliê Editorial},\n  address = {Cotia},\n  year = {2026},\n  isbn = {978-65-5580-192-7}\n}",
     "cv_only": false
   },
   {
