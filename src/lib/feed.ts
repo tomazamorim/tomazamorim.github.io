@@ -64,12 +64,12 @@ async function load() {
       console.warn('[feed] falha ao ler o feed; usando posts.json:', (e as Error).message);
     }
   }
-  // Feed manda no título, na data e nas categorias; posts.json completa (foto, legenda) e cobre falhas.
+  // Feed manda no título e na data; posts.json dá foto, legenda e categorias (o RSS mistura categorias e tags) e cobre falhas.
   const merged = new Map<string, Post>();
   for (const p of savedPosts) merged.set(norm(p.url), p);
   for (const p of fromFeed) {
     const s = byUrl.get(norm(p.url));
-    merged.set(norm(p.url), s ? { ...p, image: s.image, imageAlt: s.imageAlt, credit: s.credit, excerpt: p.excerpt || s.excerpt, categories: p.categories?.length ? p.categories : s.categories } : p);
+    merged.set(norm(p.url), s ? { ...p, image: s.image, imageAlt: s.imageAlt, credit: s.credit, excerpt: p.excerpt || s.excerpt, categories: s.categories } : { ...p, categories: undefined });
   }
   const posts = [...merged.values()].sort((a, b) => b.dateISO.localeCompare(a.dateISO));
   if (posts.length) return { posts, example: false, blog: feed.blog_name };
