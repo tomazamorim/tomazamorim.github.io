@@ -42,7 +42,7 @@ const research = [
   </header>
 ) : (
   <header class="row site-head deep">
-    <a class="back" href="/">← {site.name}</a>
+    <a class="back" href="/">← {site.display_name}</a>
     <nav aria-label="Research">
       {research.map((m) => <a href={m.href} aria-current={nav === m.id ? 'page' : undefined}>{m.label}</a>)}
     </nav>
