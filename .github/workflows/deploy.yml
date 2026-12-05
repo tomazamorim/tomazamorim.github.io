@@ -81,9 +81,16 @@ jobs:
           tomazamorim-site-historico.bundle  O repositório inteiro, com todo o histórico de mudanças.
                                           Para recuperar: git clone tomazamorim-site-historico.bundle tomazamorim-site
           TXT
-          DRIVE_FOLDER=184rnNVgc-ydV256REAuRIXFPOI4g_nMH  # pasta do site no Drive
-          rclone copy backup "$REMOTE:Backup site tomazamorim.com/ultimo" --drive-root-folder-id "$DRIVE_FOLDER"
-          rclone copy backup "$REMOTE:Backup site tomazamorim.com/$(date -u +%Y-%m)" --drive-root-folder-id "$DRIVE_FOLDER"
+          # Com root_folder_id na configuração (client_id próprio, escopo drive.file), a raiz do remoto já é
+          # a pasta de backup. Sem ele (configuração antiga), usa a pasta do site no Drive.
+          if grep -q '^root_folder_id *= *[^ ]' ~/.config/rclone/rclone.conf; then
+            BASE="$REMOTE:"; EXTRA=()
+          else
+            BASE="$REMOTE:Backup site tomazamorim.com/"; EXTRA=(--drive-root-folder-id 184rnNVgc-ydV256REAuRIXFPOI4g_nMH)
+          fi
+          # Envia uma vez para "ultimo" e copia dentro do próprio Drive para a pasta do mês (sem reenviar os arquivos).
+          rclone copy backup "${BASE}ultimo" "${EXTRA[@]}"
+          rclone copy "${BASE}ultimo" "${BASE}$(date -u +%Y-%m)" "${EXTRA[@]}"
           echo "Drive backup done"
           # (se o rclone falhar, o passo aparece como falho no GitHub, mas a publicação do site segue)
       - name: Upload site artifact
