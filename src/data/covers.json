@@ -1,0 +1,20 @@
+{
+  "LV-01": {
+    "src": "/covers/arquipelago.jpg",
+    "w": 283,
+    "h": 440,
+    "alt": "Cover of Arquipélago: Literatura Brasileira Contemporânea"
+  },
+  "VO-01": {
+    "src": "/covers/esteticas-del-extractivismo.jpg",
+    "w": 293,
+    "h": 440,
+    "alt": "Cover of Estéticas del extractivismo en América Latina"
+  },
+  "VO-04": {
+    "src": "/covers/na-semana-que-vem.png",
+    "w": 186,
+    "h": 269,
+    "alt": "Cover of Na semana que vem: História e futuro da Semana de Arte Moderna de 1922"
+  }
+}

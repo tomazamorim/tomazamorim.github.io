@@ -78,7 +78,7 @@ export function viewOf(p: Pub): View {
     const co = editors.filter((a) => a !== owner).map(first);
     if (co.length) credit.push(`with ${co.join(' and ')}`);
   } else {
-    const co = authors.filter((a) => a !== owner).map(first);
+    const co = authors.filter((a) => a !== owner).map(first).filter((n) => !/^Tomaz Amorim\b/.test(n));
     if (co.length) credit.push(`with ${co.join(' and ')}`);
   }
   if (translator) credit.push(`translated by ${translator}`);
@@ -90,7 +90,9 @@ export function viewOf(p: Pub): View {
   if (group === 'chapters') {
     const ed = after.match(/edited by (.+?), (?:vol\. \d+, )?[\d–]+\./s);
     const book = after.match(/In \*(.+?)\*/s);
-    if (book) credit.push(`in *${book[1]}*${ed ? `, edited by ${ed[1]}` : ''}`);
+    // a volume of his own is in the same list: short title, no editors
+    const own = !!ed && /Tomaz Amorim/.test(ed[1]);
+    if (book) credit.push(own ? `in *${book[1].split(':')[0]}*` : `in *${book[1]}*${ed ? `, edited by ${ed[1]}` : ''}`);
     if (f.pages) meta = `${year} · pp. ${f.pages.replace(/--|-/g, '–')}`;
   } else if (group === 'articles') {
     const v = strip(after);
@@ -123,13 +125,19 @@ export function viewOf(p: Pub): View {
       v.press = { date: date || year, venue: venue || '', titleMd: title, url: p.url };
     }
     if (!/\d{4}/.test(v.press.date)) v.press.date = year;
+    // page numbers belong with the venue, not in the date column
+    const pg = v.press.date.match(/^(.*?\d{4}), ([\d–-]+)$/);
+    if (pg) { v.press.date = pg[1]; v.credit = [`pp. ${pg[2]}`, v.credit].filter(Boolean).join(' · '); }
   }
   return v;
 }
 
 export function groupedViews(opts: { cv?: boolean } = {}): { id: GroupId; label: string; views: View[] }[] {
   const all = visiblePubs(opts).filter((p) => !(p as any).merged_into).map(viewOf);
-  return GROUPS.map((g) => ({ ...g, views: all.filter((v) => v.group === g.id) })).filter((g) => g.views.length > 0);
+  // press: newest first; a year alone comes after the dated texts of that year
+  const when = (v: View) => { const d = v.press?.date ?? ''; return /^\d{4}$/.test(d) ? Date.UTC(+d, 0, 1) - 864e5 : Date.parse(d.replace(/^([A-Z][a-z]{2} \d{4})$/, '1 $1')); };
+  const inGroup = (id: GroupId) => { const l = all.filter((v) => v.group === id); return id === 'press' ? l.sort((a, b) => when(b) - when(a)) : l; };
+  return GROUPS.map((g) => ({ ...g, views: inGroup(g.id) })).filter((g) => g.views.length > 0);
 }
 
 /** Título em HTML: itálico `*x*`; aspas só se for artigo/capítulo. */

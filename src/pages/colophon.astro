@@ -24,14 +24,14 @@ const photoOpen = gateOpen('PHOTO');
         {(isPreview || site.hosting) && (<Fragment><dt>Hosting</dt><dd>{site.hosting ?? ''}<Marks tbc={site.hosting_tbc} /></dd></Fragment>)}
         <dt>This site</dt>
         <dd>No third-party requests · no cookies · no tracking. {hasScript
-          ? 'The only script is a small one for the “Copy” buttons; without it, every page works and every text can be selected.'
+          ? 'Two small scripts: the “Copy” buttons and the order of the images on the home page. Without them every page works.'
           : 'No scripts: every page works as plain HTML and every text can be selected.'}</dd>
         <dt>Page weight</dt>
         <dd>
           <div id="page-weights">%%WEIGHTS%%</div>
         </dd>
         <dt>Type</dt>
-        <dd>Newsreader (Production Type) · Alegreya Sans and Alegreya Sans SC (Huerta Tipográfica) · SIL Open Font License 1.1 · self-hosted, Latin and Latin Extended subsets, WOFF2. License texts: <a href="/fonts/newsreader/LICENSE.txt">Newsreader</a>, <a href="/fonts/alegreya-sans/LICENSE.txt">Alegreya Sans</a>, <a href="/fonts/alegreya-sans-sc/LICENSE.txt">Alegreya Sans SC</a>.</dd>
+        <dd>Newsreader (Production Type) · SIL Open Font License 1.1 · self-hosted, Latin and Latin Extended subsets, WOFF2. <a href="/fonts/newsreader/LICENSE.txt">License text</a>.</dd>
         <dt>Images</dt>
         <dd>
           <dl class="prov">
@@ -40,7 +40,7 @@ const photoOpen = gateOpen('PHOTO');
             <dt>Source</dt><dd>{site.portrait.source}</dd>
             {isPreview && !photoOpen && <Fragment><dt>License</dt><dd><Marks tbc={site.portrait.licence_tbc} /></dd></Fragment>}
           </dl>
-          No other images.
+          Other images are credited where they appear.
         </dd>
         <dt>Texts</dt>
         <dd>

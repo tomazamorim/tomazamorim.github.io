@@ -1,8 +1,6 @@
 ---
 // Layout base. Duas estações: 'dry' (site principal, fundo branco) e 'flood' (subsite da pesquisa).
-import '../styles/tokens.css';
-import '../styles/varzea.css';
-import '../styles/site.css';
+import '../styles/style.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { isPreview, site, absoluteUrl } from '../lib/data';
@@ -51,7 +49,6 @@ const robots = isPreview || noindex ? 'noindex, nofollow' : null;
   {canonical && <link rel="canonical" href={absoluteUrl(path)}>}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/newsreader/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/alegreya-sans/alegreya-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)}></script>}
 </head>
 <body class={season === 'flood' ? 'cheia' : 'dry'}>

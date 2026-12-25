@@ -137,7 +137,7 @@
     },
     "bibtex": "@collection{amorim2020ponto,\n  editor = {Amorim, Tomaz},\n  title = {Ponto Virgulina: revista de tradução literária. Edição Temática 1: Afrofuturismo},\n  publisher = {Ponto Virgulina},\n  address = {São Paulo},\n  year = {2020},\n  url = {https://tomazamorim.com/downloads/publications/VO-03-ponto-virgulina-afrofuturismo.pdf},\n  urldate = {2026-10-10},\n  note = {Translated and organized by Tomaz Amorim}\n}",
     "cv_only": false,
-    "credit_override": "translated and organized by Tomaz Amorim",
+    "credit_override": "as translator and organizer",
     "accessed": "10 Oct 2026"
   },
   {
@@ -403,7 +403,7 @@
     "kind": "Book chapter",
     "year": 2026,
     "title_lang": "pt",
-    "ref": "Amorim, Tomaz. 2026. “Extrativismo e Modernismo: o caso da Poesia ‘Pau-Brasil’.” In *Na semana que vem: História e futuro da Semana de Arte Moderna de 1922*, edited by Laura Cabezas, João Fábio Bittencourt, and Tomaz Amorim. Campinas: Editora da Unicamp.",
+    "ref": "Amorim, Tomaz. 2026. “Extrativismo e Modernismo: o caso da Poesia ‘Pau-Brasil’.” In *Na semana que vem: História e futuro da Semana de Arte Moderna de 1922*, edited by Laura Cabezas, João Fábio Bittencourt, and Tomaz Amorim, 339–364. Campinas: Editora da Unicamp.",
     "isbn": null,
     "doi": null,
     "doi_linked": true,
@@ -418,7 +418,7 @@
       "file": null,
       "label": "PDF"
     },
-    "bibtex": "@incollection{amorim2026extrativismo,\n  author = {Amorim, Tomaz},\n  title = {Extrativismo e Modernismo: o caso da Poesia ``Pau-Brasil''},\n  booktitle = {Na semana que vem: História e futuro da Semana de Arte Moderna de 1922},\n  editor = {Cabezas, Laura and Bittencourt, João Fábio and Amorim, Tomaz},\n  publisher = {Editora da Unicamp},\n  address = {Campinas},\n  year = {2026}\n}",
+    "bibtex": "@incollection{amorim2026extrativismo,\n  author = {Amorim, Tomaz},\n  title = {Extrativismo e Modernismo: o caso da Poesia ``Pau-Brasil''},\n  booktitle = {Na semana que vem: História e futuro da Semana de Arte Moderna de 1922},\n  editor = {Cabezas, Laura and Bittencourt, João Fábio and Amorim, Tomaz},\n  pages = {339--364},\n  publisher = {Editora da Unicamp},\n  address = {Campinas},\n  year = {2026}\n}",
     "cv_only": false
   },
   {

@@ -1,31 +1,35 @@
 ---
 // Keywords v3: índice.
 import Base from '../../../layouts/Base.astro';
+import ResearchNav from '../../../components/ResearchNav.astro';
 import { entries, GROUPS, gloss, kwUrl3 } from '../../../lib/kwv3';
+import { objectFor } from '../../../lib/kwobjects';
+const pic = (slug: string) => { const o = objectFor(slug); return o && o.type !== 'quote' ? o.still ?? o.src : undefined; };
 const groups = GROUPS.map((g) => ({ ...g, list: entries.filter((e) => e.kind === g.kind) }));
 ---
 <Base title="Keywords" description="Keywords of the research on extractivism and infrastructure in Brazilian literature." season="flood" nav="keywords" path="/research/keywords/">
   <section class="row lv0 sp-m">
     <div class="pl"></div>
     <div class="bed">
-      <span class="sc">Research</span>
-      <h1 class="title">Keywords</h1>
-      <p class="kw3-intro">Concepts, ideas and images that are emerging from the research on extractivism and infrastructure in Brazilian literature, gathered here from its publications. This is an open format, still in development: a way of organizing the critical points of the research and of exchanging with other researchers.</p>
-      <p class="kw3-count">{entries.length} entries</p>
+      <h1>Keywords</h1>
+      <ResearchNav nav="keywords" />
+      <p class="kw3-intro" style="margin-top:24px">Concepts, ideas and images that are emerging from the research on extractivism and infrastructure in Brazilian literature, gathered here from its publications. This is an open format, still in development: a way of organizing the critical points of the research and of exchanging with other researchers.</p>
       <ul class="kw3-jump">{groups.map((g) => <li><a href={`#${g.id}`}>{g.label}</a> <span class="n">{g.list.length}</span></li>)}</ul>
     </div>
     <div class="pr"></div>
   </section>
   {groups.map((g, gi) => (
-    <section class={`row lv${gi % 2 === 0 ? 1 : 2} sp-m`} id={g.id}>
-      <div class="pl note"><p class="kw3-glabel">{g.label}</p></div>
+    <section class="row" id={g.id}>
       <div class="bed">
         <h2 class="sec">{g.label}</h2>
         <ul class="kwx">
           {g.list.map((e) => (
-            <li>
-              <div class="top"><a href={kwUrl3(e.slug)}>{e.term}</a></div>
-              <p class="gl" lang="en" set:html={gloss(e)} />
+            <li class="kwi">
+              <div>
+                <a href={kwUrl3(e.slug)}>{e.term}</a>
+                <p class="small" lang="en" set:html={gloss(e)} />
+              </div>
+              {pic(e.slug) && <a class="kwi-pic" href={kwUrl3(e.slug)} tabindex="-1" aria-hidden="true"><img src={pic(e.slug)} alt="" loading="lazy" decoding="async"></a>}
             </li>
           ))}
         </ul>

@@ -4,7 +4,6 @@ import { visibleKeywords, feed, hasPodcast, projectVisible, hasResearch, researc
 interface Props { season: 'dry' | 'flood'; nav: string; margins?: boolean }
 const { season, nav, margins = false } = Astro.props;
 const main = [
-  { id: 'cv', href: '/cv/', label: 'CV' },
   { id: 'publications', href: '/publications/', label: 'Publications' },
   ...(site.menu.talks ? [{ id: 'talks', href: '/talks/', label: 'Talks' }] : []),
 ];
@@ -15,36 +14,22 @@ const more = [
   ...(visibleBios().length > 0 || gateOpen('PHOTO') ? [{ id: 'organizers', href: '/for-organizers/', label: 'For organizers' }] : []),
 ];
 const moreActive = more.some((m) => m.id === nav);
-const hasKeywords = kwEntries.length > 0;  // Keywords v3 (src/data/keywords-v3.json)
-const hasPosts = !!feed.feed_url;  // sem feed ligado no lançamento: nem item de menu nem seção (DS 6.11)
-const research = [
-  ...(projectVisible() ? [{ id: 'project', href: '/research/', label: 'Project' }] : []),
-  ...(hasKeywords ? [{ id: 'keywords', href: '/research/keywords/', label: 'Keywords' }] : []),
-  ...(hasPosts && projectVisible() ? [{ id: 'posts', href: '/research/#posts', label: 'Posts' }] : []),
-];
 ---
-{season === 'dry' ? (
-  <header class="row site-head">
+<header class="site-head">
+  <div class="main">
     <a class="mark" href="/">{new URL(site.site_url).host}</a>
     <nav aria-label="Main">
       {main.map((m) => <a href={m.href} aria-current={nav === m.id ? 'page' : undefined}>{m.label}</a>)}
-      {hasResearch() && <a class="research" href={researchHref()} aria-current={nav === 'research' ? 'page' : undefined}>Research</a>}
+      {hasResearch() && <a href={researchHref()} aria-current={season === 'flood' ? 'true' : undefined}>Research</a>}
       <a href="/blog/" aria-current={nav === 'blog' ? 'page' : undefined}>Blog</a>
       {more.length > 0 && (
-        <details class="more-menu" open={moreActive}>
-          <summary class:list={['more-trigger', moreActive ? 'active' : '']}>More</summary>
+        <details class="more-menu">
+          <summary class:list={[moreActive ? 'active' : '']}>More</summary>
           <div class="more-menu-list">
             {more.map((m) => <a href={m.href} aria-current={nav === m.id ? 'page' : undefined}>{m.label}</a>)}
           </div>
         </details>
       )}
     </nav>
-  </header>
-) : (
-  <header class="row site-head deep">
-    <a class="back" href="/">← {site.display_name}</a>
-    <nav aria-label="Research">
-      {research.map((m) => <a href={m.href} aria-current={nav === m.id ? 'page' : undefined}>{m.label}</a>)}
-    </nav>
-  </header>
-)}
+  </div>
+</header>

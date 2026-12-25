@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "extractivism",
+    "type": "cover",
+    "src": "/keywords/extractivism.jpg",
+    "w": 507,
+    "h": 760,
+    "alt": "Cover of Estéticas del extractivismo en América Latina, edited by Tomaz Amorim and Jörn Etzold",
+    "credit": "*Estéticas del extractivismo en América Latina*, edited by Tomaz Amorim and Jörn Etzold, CLACSO, 2026. Cover design: Ezequiel Cafaro",
+    "short": "*Estéticas del extractivismo*, 2026. Cover: Ezequiel Cafaro"
+  },
+  {
+    "slug": "extractive-view",
+    "type": "image",
+    "src": "/keywords/extractive-view.jpg",
+    "w": 809,
+    "h": 900,
+    "alt": "Painting of workers felling trees and carrying logs, with an axe in the foreground signed C. Portinari, 1936–1944",
+    "credit": "Candido Portinari, *Pau-Brasil*, fresco, Economic Cycles series, 1938. Palácio Gustavo Capanema, Rio de Janeiro",
+    "short": "Candido Portinari, *Pau-Brasil*, 1938"
+  },
+  {
+    "slug": "aesthetics-of-extractivism",
+    "type": "image",
+    "src": "/keywords/aesthetics-of-extractivism.jpg",
+    "w": 900,
+    "h": 604,
+    "alt": "Ink drawing of a palm tree, a sailing boat, small canoes and the Sugarloaf",
+    "credit": "Tarsila do Amaral, *Pão de Açúcar*, illustration for Oswald de Andrade’s *Pau Brasil*, 1925. Centro Cultural São Paulo",
+    "short": "Tarsila do Amaral, illustration for *Pau Brasil*, 1925"
+  },
+  {
+    "slug": "territory-archive",
+    "type": "image",
+    "src": "/keywords/territory-archive.jpg",
+    "w": 421,
+    "h": 609,
+    "alt": "Plate with drawings of rock engravings: human figures, concentric circles and animals",
+    "credit": "Rock inscriptions of the Uaupés. Ermanno Stradelli, 1900, plate XII. Group A drawn by “Max J. Roberto”, according to Stradelli",
+    "short": "Rock inscriptions of the Uaupés, in part drawn by Maximiano José Roberto. Stradelli, 1900"
+  },
+  {
+    "slug": "indigenous-critique-of-modernity",
+    "type": "image",
+    "src": "/keywords/indigenous-critique-of-modernity.jpg",
+    "w": 655,
+    "h": 900,
+    "alt": "Drawing titled Pontifical Mundo: Cuzco at the centre of the Indies of Peru, above, and Castile below",
+    "credit": "Felipe Guaman Poma de Ayala, *Pontifical mundo*, *Nueva corónica y buen gobierno*, 1615, p. 42. Royal Danish Library, GKS 2232 4º",
+    "short": "Guaman Poma de Ayala, *Pontifical mundo*, 1615"
+  },
+  {
+    "slug": "toponymy",
+    "type": "map",
+    "src": "/keywords/toponymy.jpg",
+    "w": 641,
+    "h": 303,
+    "alt": "Map detail of the upper Purus: “R. Chandless” in print and, to the right, “Arassá” with “Chandless” added in pencil",
+    "credit": "Ermanno Stradelli, *Mappa geographico do Estado do Amazonas*, 1901, detail: “Chandless” pencilled over “Arassá”. Copy: Biblioteca Virtual del Banco de la República. Red frames: Tomaz Amorim",
+    "short": "“Chandless” pencilled over “Arassá”. Stradelli’s map of Amazonas, 1901"
+  }
+]

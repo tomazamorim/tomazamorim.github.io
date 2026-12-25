@@ -3,7 +3,8 @@ import { activeMarks, markLabel, effStatus, isPreview, type Talk } from '../lib/
 interface Props { t: Talk; also?: Talk[] }
 const { t, also = [] } = Astro.props;
 const marks = activeMarks(t.tbc);
-const title = /[.?!]$/.test(t.title) ? t.title : t.title + '.';
+const title = t.title.replace(/\.$/, '');
+const place = [t.event, t.institution].join(' ').includes(t.city) ? '' : ` · ${t.city}`;
 const featuredUnicamp = t.id === '2026-09-21-unicamp';
 const relatedNote = 'Variations of this work in progress were also presented from May to September 2026 at the Mecila Annual Meeting (São Paulo); the Ringvorlesung “Transitorische Räume”, the DFG Research Unit FOR 5710 Group Colloquium and Medienwissenschaft Colloquium (Bochum); and Leuphana Universität (Lüneburg).';
 const status = effStatus(t);
@@ -14,36 +15,20 @@ for (const a of also) {
 }
 const where = (a: Talk) => `${a.event}${a.institution ? ', ' + a.institution : ''}, ${a.city}, ${a.date_label}`;
 ---
-<li class="item talk talk-card">
-  <strong class="talk-title" lang={t.title_lang}>{title}</strong>
-  <div class="talk-details">
-    <div class="talk-detail">
-      <span class="talk-key">Event</span>
-      <span class="talk-value talk-event">{t.event}</span>
-    </div>
-    {t.institution && <div class="talk-detail">
-      <span class="talk-key">Institution</span>
-      <span class="talk-value talk-institution">{t.institution}</span>
-    </div>}
-    <div class="talk-detail">
-      <span class="talk-key">Date &amp; place</span>
-      <span class="talk-value talk-date">{t.date_label} · {t.city}</span>
-    </div>
-    {t.link && <div class="talk-detail">
-      <span class="talk-key">Link</span>
-      <a class="talk-value talk-link" href={t.link} target="_blank" rel="noopener noreferrer">{t.link_label || new URL(t.link).hostname.replace(/^www\./, '')}</a>
-    </div>}
-    {(isPreview && status === 'pending' || marks.length > 0) && <div class="talk-detail">
-      <span class="talk-key">Note</span>
-      <span class="talk-value">{isPreview && status === 'pending' && <span class="tbc">[A CONFIRMAR: not in the public build]</span>}{marks.map((m) => <span class="tbc">{markLabel(m)}</span>)}</span>
-    </div>}
-  </div>
-  {featuredUnicamp && <span class="ids also">{relatedNote}</span>}
+<li class="li">
+  <span class="d">{t.date_label}</span>
+  <div>
+  <span class="tt" lang={t.title_lang}>{title}</span>
+  <span class="x">{t.event}{t.institution && ` · ${t.institution}`}{place}</span>
+  {t.link && <span class="x"><a href={t.link} target="_blank" rel="noopener noreferrer">{t.link_label?.replace('YouTube recording', 'Recording') || new URL(t.link).hostname.replace(/^www\./, '')}</a></span>}
+  {isPreview && status === 'pending' && <span class="tbc">[A CONFIRMAR: not in the public build]</span>}{marks.map((m) => <span class="tbc">{markLabel(m)}</span>)}
+  {featuredUnicamp && <span class="x">{relatedNote}</span>}
   {also.length > 0 && !featuredUnicamp && (
-    <span class="ids also">Also presented{segments.map((s, i) => (
+    <span class="x">Also presented{segments.map((s, i) => (
       <Fragment>{i > 0 ? ' · ' : ': '}{s.title !== t.title && <Fragment>as <span lang={s.lang}>“{s.title}”</span>, </Fragment>}{s.items.map((a, j) => (
         <Fragment>{j > 0 && '; '}{where(a)}{activeMarks(a.tbc).map((m) => <Fragment> <span class="tbc">{markLabel(m)}</span></Fragment>)}</Fragment>
       ))}</Fragment>
     ))}.</span>
   )}
+  </div>
 </li>

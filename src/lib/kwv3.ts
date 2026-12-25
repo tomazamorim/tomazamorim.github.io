@@ -55,7 +55,7 @@ export function sideItem(s: string): string {
 /** Glosa do índice: a primeira frase do verbete, sem os parênteses de referência. */
 export function gloss(e: KwEntry): string {
   const p = e.paragraphs[0].replace(/\s*\([^()]*\d[^()]*\)/g, '');
-  const m = p.match(/^(.+?[.!?])(\s|$)/s);
+  const m = p.match(/^(.+?(?<!\b[A-Z])[.!?])(\s|$)/s);
   return md(m ? m[1] : p, e.slug).replace(/<a [^>]*>([^<]*)<\/a>/g, '$1');
 }
 

@@ -12,9 +12,9 @@ const { posts, example, blog } = await loadPosts();
       <h2 class="sec">Posts</h2>
       <ul class="items">
         {posts.map((p) => (
-          <li class="item">
+          <li class="li"><span class="d">{p.date}</span><div class="tt">
             {example ? <span class="post-title">{p.title}</span> : <a href={p.url}>{p.title}</a>}
-            <span class="meta">{p.date} · Hypotheses · {blog ?? (isPreview ? '[blog name A CONFIRMAR]' : '')}</span>
+            <span class="x">Hypotheses · {blog ?? (isPreview ? '[blog name A CONFIRMAR]' : '')}</span></div>
           </li>
         ))}
       </ul>

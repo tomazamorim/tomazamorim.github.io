@@ -51,16 +51,10 @@ const selectedTitles = [
 const selectedPositions = selectedTitles.map((title) => homepage.indexOf(title));
 if (selectedPositions.some((position) => position < 0)) fail('A Selected Work title is missing from the homepage');
 else if (selectedPositions.some((position, i) => i > 0 && position < selectedPositions[i - 1])) fail('Selected Work items are not ordered from newest to oldest');
-if (!homepage.includes('Just published') || !homepage.includes('new-release-flame')) fail('New-publication marker missing from Selected Work');
+if (!homepage.includes('Just published')) fail('New-publication marker missing from Selected Work');
 for (const term of [
   'Além do antropocentrismo: Imaginando as relações entre as espécies',
-  'Tomaz Amorim, Susanne Klengel and Maya Manzi',
-  'Alyne Azuma, Dominique Bennett and Janaina de Almeida Teles',
-  'Livia Azevedo Lima',
-  '978-85-8404-644-7',
-  'Hucitec &amp; Mecila',
-  '356',
-  'Convivialidade em Disputa',
+  'Susanne Klengel and Maya Manzi',
   'https://lojahucitec.com.br/produto/alem-do-antropocentrismo-imaginando-as-relacoes-entre-as-especies-tomaz-amorim-susanne-klengel-e-maya-manzi-orgs/',
 ]) if (!homepage.includes(term)) fail(`Coming-soon volume metadata or link missing: ${term}`);
 

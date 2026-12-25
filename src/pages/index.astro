@@ -2,15 +2,21 @@
 import Base from '../layouts/Base.astro';
 import Portrait from '../components/Portrait.astro';
 import Marks from '../components/Marks.astro';
-import { site, visibleBios, activeMarks, markLabel, isPreview, absoluteUrl, projectVisible, inline, nextTalk } from '../lib/data';
-import { cvPdf } from '../lib/files';
+import KeywordObjects from '../components/KeywordObjects.astro';
+import coversData from '../data/covers.json';
+import { entries as kwEntries } from '../lib/kwv3';
+import { site, visibleBios, activeMarks, markLabel, isPreview, absoluteUrl, projectVisible, inline, nextTalk, project } from '../lib/data';
 import { selectedItems, selectedMarks, titleHtml } from '../lib/pubs';
 
 const bio = visibleBios().find((b) => b.id === 'en45');
 const bioPt = visibleBios().find((b) => b.id === 'pt105');
-const pdf = cvPdf();
+const covers = coversData as Record<string, { src: string; w: number; h: number; alt: string }>;
 const next = nextTalk();  // só uma fala futura por vez: a mais próxima
 const selected = selectedItems().sort((a, b) => Number(b.v.year) - Number(a.v.year) || a.v.p.order - b.v.p.order);
+// The Pau-Brasil chapter sits under the volume it belongs to (Estéticas del extractivismo), not in a column of its own.
+const NESTED = 'CL-02';
+const found = selected.some((x) => x.v.p.id === 'VO-01') ? selected.find((x) => x.v.p.id === NESTED) : undefined;
+const nested = found && { ...found, pages: found.v.meta.match(/pp\. ([\d–]+)/)?.[1] };
 const selMarks = activeMarks(selectedMarks);
 // Faixa de limiar da pesquisa: só com o lede de Tomaz (e com a pesquisa publicável). No preview, o lugar fica marcado.
 const lede = site.research_lede as string | null;
@@ -35,101 +41,78 @@ const jsonld = {
 };
 ---
 <Base title={site.name} description="Dr. Tomaz Amorim: CV, publications, talks, and research on extractivism and infrastructure in Brazilian literature." path="/" jsonld={jsonld}>
-  <section class="row identity">
-    <div class="pl"></div>
-    <div class="bed">
-      <h1 class="name">{site.display_name}</h1>
-      <p class="quick" aria-label="Quick links">
-        {pdf && <a class="btn" href={pdf.href}>CV · PDF <span class="meta">{pdf.size}</span></a>}
-        <a class="btn" href={`mailto:${site.email}`}>Email</a>
-      </p>
-      {bio && <p class="bio" lang="en">{bio.text}<Marks tbc={bio.tbc} /></p>}
+  <section class="wrap home-top">
+    <div>
+      <h1>{site.display_name}</h1>
+      {bio && <p lang="en">{bio.text}<Marks tbc={bio.tbc} /></p>}
       {bioPt && (
         <details class="pt" lang="pt">
           <summary>Em português</summary>
           <p>{bioPt.text}</p>
         </details>
       )}
-      <dl class="facts">
-        <dt>Position</dt>
-        <dd>{site.position_exact.replace(/, Ruhr-Universität Bochum$/, '')}<br>{site.institute}, {site.university} · since {site.position_since}</dd>
-        <dt>Funding</dt>
-        {bio
-          ? <dd class="funding"><b>{site.funding.name}</b> · <a href={site.funding.gepris_url}>GEPRIS {site.funding.gepris_id}</a> · since {site.funding.since} · <a href={site.funding.group_url}>infra-aesthetics.de</a></dd>
-          : <dd class="funding"><b>{site.funding.name}</b> “{site.funding.title}” · <a href={site.funding.gepris_url}>GEPRIS {site.funding.gepris_id}</a> · since {site.funding.since} · <a href={site.funding.group_url}>infra-aesthetics.de</a></dd>}
-        <dt>Also</dt>
-        <dd>{site.also.map((a, i) => <Fragment>{i > 0 && <br />}{a}</Fragment>)}</dd>
-        <dt>Profiles</dt>
-        <dd><a href={site.links.orcid.url}>ORCID</a> · <a href={site.links.scholar.url}>Google Scholar</a> · <a href={site.links.lattes.url}>Lattes</a> · <a href={site.links.linkedin.url}>LinkedIn</a> · <a href={site.links.instagram.url}>Instagram</a></dd>
-        <dt id="contact">Contact</dt>
-        <dd><a href={`mailto:${site.email}`}>{site.email}</a><Marks tbc={site.email_tbc} /></dd>
-      </dl>
+      <ul class="links" aria-label="Contact and profiles">
+        <li><a href="/cv/">CV</a></li>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a><Marks tbc={site.email_tbc} /></li>
+        <li><a href={site.links.orcid.url}>ORCID</a></li>
+        <li><a href={site.links.scholar.url}>Google Scholar</a></li>
+        <li><a href={site.links.lattes.url}>Lattes</a></li>
+        <li><a href={site.links.linkedin.url}>LinkedIn</a></li>
+        <li><a href={site.links.instagram.url}>Instagram</a></li>
+      </ul>
+    </div>
+    <Portrait width={210} />
+  </section>
 
+  <div class="wrap home-sec">
       {selected.length > 0 && (
         <section class="selected" aria-labelledby="sw">
-          <span class="sc" id="sw">Selected work</span>
+          <h2 id="sw">Selected work</h2>
           {selMarks.map((m) => <p class="sel-mark"><span class="tbc">{markLabel(m)}</span></p>)}
           <ul class="sw-grid">
-            {selected.map((s) => (
-              <li class="sw-item">
-                <span class="meta">{s.typeLabel} · {s.v.year}</span>
+            {selected.filter((s) => s.v.p.id !== NESTED).map((s) => (
+              <li class={`sw-item ${covers[s.v.p.id] ? 'has-cover' : ''}`}>
+                {covers[s.v.p.id] && <img class="cover" src={covers[s.v.p.id].src} width={covers[s.v.p.id].w} height={covers[s.v.p.id].h} alt={covers[s.v.p.id].alt} loading="lazy" decoding="async">}
+                <div class="sw-text">
+                <span class="meta">{s.typeLabel} · {['VO-01', 'VO-04'].includes(s.v.p.id) ? 'Just published' : s.v.year}</span>
                 <div class="sw-title-line">
                   <span class={`t ${s.v.quoted ? '' : 'book'}`} lang={s.v.lang} set:html={titleHtml(s.v)} />
-                  {['VO-01', 'VO-04'].includes(s.v.p.id) && (
-                    <span class="new-release">
-                      <svg class="new-release-flame" viewBox="0 0 24 24" aria-hidden="true">
-                        <path class="flame-outer" d="M12.3 1.2C12.8 5.2 8 7.3 7.1 11.6c-.8 3.5 1.3 7.1 5.1 7.1 3.7 0 5.5-3.1 5-6.1-.3-2-1.7-3.5-2.6-4.7.1 2.3-1.1 3.5-2 4.2.2-3.6 1.9-6.5-.3-10.9Z" />
-                        <path class="flame-inner" d="M11.6 13.3c-.2 1.6-2 2.5-1.7 4.5.2 1.4 1.2 2.2 2.4 2.2 1.7 0 2.7-1.3 2.5-2.8-.1-1.2-1.1-2.1-1.4-3.2-.3 1.1-.9 1.5-1.8 2.1.2-1.1.3-1.8 0-2.8Z" />
-                      </svg>
-                      <span>Just published</span>
-                    </span>
-                  )}
                 </div>
                 {s.credit && <span class="cr" set:html={inline(s.credit, { marks: false })} />}
-                {s.access && <a class="acc" href={s.access.href}>{s.access.label}</a>}
+                {s.access && <a class="acc" href={s.access.href}>{/open access/i.test(s.access.label) ? 'Open access' : s.access.label}</a>}
                 {s.v.p.id === 'LV-01' && <a class="acc" href="/downloads/publications/LV-01-arquipelago-posfacio-excerpt.pdf">Read the afterword</a>}
                 {s.v.p.id === 'VO-04' && <a class="acc" href="/downloads/publications/VO-04-na-semana-que-vem-excerpt.pdf">Read an excerpt</a>}
+                {s.v.p.id === 'VO-01' && nested && (
+                  <div class="sw-nested">
+                    <span class="meta">Chapter</span>
+                    <span class="t" lang={nested.v.lang} set:html={titleHtml(nested.v)} />
+                    <span class="cr">{nested.pages && `pp. ${nested.pages} · `}translated by Santiago Basso</span>
+                  </div>
+                )}
+                </div>
               </li>
             ))}
+            <li class="sw-item">
+              <div class="sw-text">
+                <span class="meta">Coming soon</span>
+                <span class="t book" lang="pt">Além do antropocentrismo: Imaginando as relações entre as espécies</span>
+                <span class="cr">with Susanne Klengel and Maya Manzi · Hucitec and Mecila</span>
+                <a class="acc" href="https://lojahucitec.com.br/produto/alem-do-antropocentrismo-imaginando-as-relacoes-entre-as-especies-tomaz-amorim-susanne-klengel-e-maya-manzi-orgs/">Publisher’s page</a>
+              </div>
+            </li>
           </ul>
-          <section class="coming-soon" aria-labelledby="coming-soon-heading">
-            <div class="coming-soon-head">
-              <span class="sc" id="coming-soon-heading">Coming soon</span>
-              <span class="meta">Edited volume · 2026</span>
-            </div>
-            <h3 class="coming-title" lang="pt">
-              <a href="https://lojahucitec.com.br/produto/alem-do-antropocentrismo-imaginando-as-relacoes-entre-as-especies-tomaz-amorim-susanne-klengel-e-maya-manzi-orgs/">Além do antropocentrismo: Imaginando as relações entre as espécies</a>
-            </h3>
-            <dl class="coming-details">
-              <dt>Organized by</dt><dd>Tomaz Amorim, Susanne Klengel and Maya Manzi</dd>
-              <dt>Translation</dt><dd>Alyne Azuma, Dominique Bennett and Janaina de Almeida Teles</dd>
-              <dt>Academic editor</dt><dd>Livia Azevedo Lima</dd>
-              <dt>ISBN</dt><dd>978-85-8404-644-7</dd>
-              <dt>Co-published by</dt><dd>Hucitec &amp; Mecila</dd>
-              <dt>Edition</dt><dd>1st edition</dd>
-              <dt>Publication year</dt><dd>2026</dd>
-              <dt>Pages</dt><dd>356</dd>
-              <dt>Series</dt><dd><strong>Convivialidade em Disputa</strong></dd>
-            </dl>
-            <p class="coming-link"><a href="https://lojahucitec.com.br/produto/alem-do-antropocentrismo-imaginando-as-relacoes-entre-as-especies-tomaz-amorim-susanne-klengel-e-maya-manzi-orgs/">Hucitec bookstore →</a></p>
-          </section>
-          <p class="all-link"><a href="/publications/">All publications →</a></p>
+          <p class="more"><a href="/publications/">All publications →</a></p>
         </section>
       )}
 
       {next && (
-        <section class="coming-soon next-talk" aria-labelledby="next-talk-heading">
-          <div class="coming-soon-head">
-            <span class="sc" id="next-talk-heading">Next talk</span>
-            <span class="meta">Talk · {next.date_label}</span>
-          </div>
-          <h3 class="coming-title next-talk-title" lang={next.title_lang}><a href="/talks/#upcoming-talks">{next.title}</a></h3>
-          <dl class="coming-details">
-            <dt>Event</dt><dd>{next.event}</dd>
-            {next.institution && <Fragment><dt>Institution</dt><dd>{next.institution}</dd></Fragment>}
-            <dt>Date &amp; place</dt><dd>{next.date_label} · {next.city}</dd>
-          </dl>
-          <p class="coming-link"><a href="/talks/">All talks →</a></p>
+        <section aria-labelledby="next-talk-heading" style="margin-top:56px">
+          <h2 id="next-talk-heading">Next talk</h2>
+          <ul><li class="li">
+            <span class="d">{next.date_label}</span>
+            <div><span class="tt" lang={next.title_lang}><a href="/talks/#upcoming-talks">{next.title}</a></span>
+            <span class="x">{next.event}{next.institution && ` · ${next.institution}`} · {next.city}</span></div>
+          </li></ul>
         </section>
       )}
 
@@ -141,24 +124,17 @@ const jsonld = {
           <Marks tbc={site.newsletter.tbc} />
         </form>
       )}
-    </div>
-    <div class="pr portrait-col">
-      <Portrait width={188} />
-    </div>
-  </section>
+  </div>
+
+  {kwEntries.length > 0 && <KeywordObjects />}
 
   {(showThreshold || previewThreshold) && (
-    <section class="row threshold" aria-label="Research">
-      <div class="pl"></div>
-      <div class="bed">
-        <span class="sc">Research</span>
-        <h2>Extractivism and Infrastructure in Brazilian Literature</h2>
-        {lede
-          ? <p class="lead" style="font-size:20px">{lede}</p>
-          : <p class="lead" style="font-size:20px">{activeMarks(site.research_lede_tbc).map((m) => <span class="tbc">{markLabel(m)}</span>)}</p>}
-        <p class="all-link"><a href={projectVisible() || isPreview ? '/research/' : '/research/keywords/'}>Enter the research →</a></p>
+    <section class="k-band" aria-labelledby="band-h">
+      <div class="wrap">
+        <h2 id="band-h">{project.title}</h2>
+        {lede ? <p>{lede}</p> : <p>{activeMarks(site.research_lede_tbc).map((m) => <span class="tbc">{markLabel(m)}</span>)}</p>}
+        <p><a href={projectVisible() || isPreview ? '/research/' : '/research/keywords/'}>Enter the research →</a></p>
       </div>
-      <div class="pr"></div>
     </section>
   )}
 </Base>

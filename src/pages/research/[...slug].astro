@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import ResearchNav from '../../components/ResearchNav.astro';
 import Posts from '../../components/Posts.astro';
 import { project, site, activeMarks, markLabel, projectPublishable, researchLede, feed, gateOpen, esc } from '../../lib/data';
 import { entries as kwEntries, kwUrl3 } from '../../lib/kwv3';
@@ -50,15 +51,12 @@ const ackMarks = activeMarks(site.funding.acknowledgement_tbc);
 const ledeMarks = activeMarks(site.research_lede_tbc);
 ---
 <Base title="Research" description="Research project: Extractivism and Infrastructure in Brazilian Literature, subproject TP 4 of DFG Research Unit FOR 5710." season="flood" nav="project" path="/research/">
-  <section class="row opening2 lv0" id="top">
-    <div class="ttl">
-      <span class="sc">Research</span>
-      <h1>{project.title}</h1>
-    </div>
-    <div class="pr"></div>
+  <section class="row" id="top">
+    <h1>{project.title}</h1>
+    <ResearchNav nav="project" />
   </section>
 
-  <section class="row lv0" style="padding-bottom:var(--s-7)">
+  <section class="row lv0">
     <div class="pl"></div>
     <div class="bed">
       {lede
@@ -68,38 +66,29 @@ const ledeMarks = activeMarks(site.research_lede_tbc);
     <div class="pr"></div>
   </section>
 
-  <section class="row lv0" id="project">
+  <section class="row" id="project" style="padding-bottom:0">
     <div class="pl"></div>
-    <div class="bed"><h2 class="proj-h">The project</h2></div>
+    <div class="bed"><h2 class="group">The project</h2></div>
     <div class="pr"></div>
   </section>
 
   {sections.map((s, i) => (
-    <section class={`row lv${s.level} sp-m`}>
+    <section class="row para">
       <div class="bed body">
         <p lang="en">{s.p.n && <Fragment><span class="num">{s.p.n}</span>{' '}</Fragment>}<Fragment set:html={s.html} /></p>
         {i === sections.length - 1 && (
           <p class="credit-line">Project description from <a href={project.source_group_url}>DFG Research Unit FOR 5710</a>, <a href={project.source_url}>infra-aesthetics.de/project4</a>{projMarks.map((m) => <Fragment> <span class="tbc">{markLabel(m)}</span></Fragment>)}</p>
         )}
       </div>
-      <div class="pl note research-blue-accent">
-        {s.people.length > 0 && <Fragment>
-          <h4>Authors &amp; images</h4>
-          <ul class="kwm">{s.people.map((m) => <li><a href={kwUrl3(m.slug)}>{m.e!.term}</a></li>)}</ul>
-        </Fragment>}
-      </div>
-      <div class="pr note">
-        {s.concepts.length > 0 && <Fragment>
-          <h4>Keywords</h4>
-          <ul class="kwm">{s.concepts.map((m) => <li><a href={kwUrl3(m.slug)}>{m.e!.term}</a></li>)}</ul>
-        </Fragment>}
+      <div class="note">
+        <ul aria-label="Keywords of this paragraph">{[...s.concepts, ...s.people].map((m) => <li><a href={kwUrl3(m.slug)}>{m.e!.term}</a></li>)}</ul>
       </div>
     </section>
   ))}
 
   {feed.feed_url && <Posts tone="lv0" />}
 
-  <section class="row lv0" style="padding-top:var(--s-5);padding-bottom:var(--s-6)">
+  <section class="row lv0">
     <div class="pl"></div>
     <div class="bed">
       {gateOpen('DFGNR')

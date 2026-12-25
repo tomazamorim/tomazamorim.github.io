@@ -12,8 +12,6 @@ const pdf = cvPdf();
 const talks = talkGroups();
 // Publications no CV web: grupos acadêmicos (livros a anais), sem ações; lista completa em /publications/
 const pubGroups = groupedViews({ cv: true }).filter((g) => ['books', 'edited', 'articles', 'chapters', 'proceedings'].includes(g.id));
-const publishesAs = gateOpen('PUBAS');
-const pubAsMarks = activeMarks([{ q: 'PUBAS', note: 'declaration about Tomaz’s author identity' }]);
 const sec = {
   positions: rowsOf('positions'),
   education: rowsOf('education', { education: true }),
@@ -30,8 +28,7 @@ const languages = parasOf('languages');
     <div class="pl"></div>
     <div class="bed">
       <h1 class="title">CV</h1>
-      {publishesAs && <p class="publishes">Preferred citation: Amorim, Tomaz. Earlier publications may appear under historical name variants.{pubAsMarks.map((m) => <Fragment> <span class="tbc">{markLabel(m)}</span></Fragment>)}</p>}
-      <p class="updated">Last updated: <time datetime={buildDateISO}>{buildDate}</time>{pdf && <Fragment> · <a class="btn small" href={pdf.href}>CV · PDF <span class="meta">{pdf.size}</span></a></Fragment>}</p>
+      <p class="updated">Last updated: <time datetime={buildDateISO}>{buildDate}</time>{pdf && <Fragment> · <a class="btn small" href={pdf.href}>PDF ({pdf.size})</a></Fragment>}</p>
     </div>
     <div class="pr"></div>
   </section>

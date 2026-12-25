@@ -1,0 +1,51 @@
+---
+// Home: six keywords at a time, each shown only by its object, in an order drawn at every visit.
+// The word and the credit appear on hover or focus; on touch screens the word stays under the object.
+// Without JavaScript, the first six in the data file.
+import { entries, md } from '../lib/kwv3';
+import { objects } from '../lib/kwobjects';
+const SHOW = 6;
+---
+{objects.length > 0 && <section class="wrap home-sec k-field" aria-labelledby="k-field-h">
+  <div class="k-head">
+    <h2 id="k-field-h" >Keywords</h2>
+    <p class="k-all"><a href="/research/keywords/">All {entries.length} keywords →</a></p>
+  </div>
+  <ul class="k-objs">
+    {objects.map((o, i) => (
+      <li class={`k-obj t-${o.type}`} data-pic={o.type === 'quote' ? undefined : ''} hidden={i >= SHOW} style={`--w:${o.width}`}>
+        <a href={o.href}>
+          <span class="k-thing">
+            {o.type === 'quote'
+              ? <q lang={o.lang}>{o.text}</q>
+              : <img src={o.still ?? o.src} data-gif={o.type === 'gif' ? o.src : undefined} width={o.w} height={o.h} alt={o.alt} loading="lazy" decoding="async">}
+          </span>
+          <span class="k-label">
+            <span class="k-word">{o.term}</span>
+            <span class="k-cr">{o.translation && `[${o.translation}] `}<Fragment set:html={md(o.short ?? o.credit)} /></span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>}
+<script is:inline>
+  (function(){
+    var ul=document.querySelector('.k-objs'); if(!ul) return;
+    var all=[].slice.call(ul.children), N=6;
+    function mix(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+    var pics=mix(all.filter(function(x){return x.hasAttribute('data-pic');})), quotes=mix(all.filter(function(x){return !x.hasAttribute('data-pic');}));
+    // pictures and quotations alternate for as long as both last
+    var out=[], turn=Math.random()<.5;
+    while(out.length<N && (pics.length||quotes.length)){ var from=(turn&&pics.length)||!quotes.length?pics:quotes; out.push(from.pop()); turn=!turn; }
+    all.forEach(function(x){x.hidden=true;});
+    out.slice().reverse().forEach(function(x){x.hidden=false; ul.insertBefore(x,ul.firstChild);});
+    // GIFs move only under the pointer or the keyboard focus
+    var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!still) ul.querySelectorAll('img[data-gif]').forEach(function(im){
+      var a=im.closest('a'), rest=im.getAttribute('src');
+      function go(){im.src=im.dataset.gif;} function stop(){im.src=rest;}
+      a.addEventListener('mouseenter',go); a.addEventListener('focus',go); a.addEventListener('mouseleave',stop); a.addEventListener('blur',stop);
+    });
+  })();
+</script>

@@ -32,11 +32,11 @@ const publishesAs = gateOpen('PUBAS');
           <ul>
             {g.views.map((v) => (
               (v.id === 'OU-01' || v.id === 'OU-02') ?
-                <li id={v.id}><span lang="pt" set:html={titleHtml(v)} /> <i>Blog Negro Belchior</i>, <i>CartaCapital</i>, 8 nov. 2013.</li>
-              : <li id={v.id}>
-                <span class="d">{v.press!.date}</span>{v.press!.venue && <Fragment> · <i>{v.press!.venue}</i></Fragment>} · {v.press!.url
-                  ? <a href={v.press!.url} lang={v.lang} set:html={titleHtml(v)} />
-                  : <span lang={v.lang} set:html={titleHtml(v)} />}{v.credit && <Fragment>, <span set:html={inline(v.credit, { marks: false })} /></Fragment>}
+                <li class="li" id={v.id}><span class="d">8 Nov 2013</span><div><span class="tt" lang="pt" set:html={titleHtml(v)} /><span class="x"><i>Blog Negro Belchior</i>, <i>CartaCapital</i></span></div></li>
+              : <li class="li" id={v.id}>
+                <span class="d">{v.press!.date}</span>
+                <div><span class="tt" lang={v.lang}>{v.press!.url ? <a href={v.press!.url} set:html={titleHtml(v)} /> : <Fragment set:html={titleHtml(v)} />}</span>
+                {(v.press!.venue || v.credit) && <span class="x">{v.press!.venue && <i>{v.press!.venue}</i>}{v.press!.venue && v.credit && ' · '}{v.credit && <Fragment set:html={inline(v.credit, { marks: false })} />}</span>}</div>
               </li>
             ))}
           </ul>

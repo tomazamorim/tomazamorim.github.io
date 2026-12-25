@@ -1,0 +1,15 @@
+---
+// Links inside Research, under the page title: Project, Keywords, Posts.
+import { entries as kwEntries } from '../lib/kwv3';
+import { feed, projectVisible } from '../lib/data';
+interface Props { nav: string }
+const { nav } = Astro.props;
+const hasKeywords = kwEntries.length > 0;
+const hasPosts = !!feed.feed_url;
+const research = [
+  ...(projectVisible() ? [{ id: 'project', href: '/research/', label: 'Project' }] : []),
+  ...(hasKeywords ? [{ id: 'keywords', href: '/research/keywords/', label: 'Keywords' }] : []),
+  ...(hasPosts && projectVisible() ? [{ id: 'posts', href: '/research/#posts', label: 'Posts' }] : []),
+];
+---
+<nav class="subnav" aria-label="Research">{research.map((m) => <a href={m.href} aria-current={nav === m.id ? 'page' : undefined}>{m.label}</a>)}</nav>
